@@ -25,7 +25,11 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # The HTTP to the homeserver. rustls (ring) with bundled roots, so the static
 # musl build needs no system TLS library.
-ureq = { version = "3", default-features = false, features = ["rustls"] }
+# ureq's own `rustls` feature means aws-lc-rs since 3.6, C that does not link
+# into the static musl build, so ureq gets no provider and the plugin installs
+# ring (`rustls` below) as the process default before building its agent.
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
 
 [dev-dependencies]
 wiremock = "0.6"

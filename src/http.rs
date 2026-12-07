@@ -59,6 +59,11 @@ impl ClientBuilder {
     }
 
     pub fn build(self) -> Result<Client, Error> {
+        // ureq has no crypto provider of its own (see Cargo.toml): install ring
+        // as the process default. Only the first call installs it. ring is
+        // deprecated for lacking post-quantum key exchange, a cost taken knowingly.
+        #[allow(deprecated)]
+        let _ = rustls::crypto::ring::default_provider().install_default();
         let mut config = ureq::Agent::config_builder()
             // Every status comes back as it is: the callers read Matrix's
             // error bodies themselves.
