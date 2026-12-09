@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3
+
+- On Windows the plugin needs no Visual C++ Redistributable any more: the C runtime is built into it.
+- Dependencies updated.
+
 ## 0.3.2
 
 - Everything a room or a stranger writes is shown exactly as written, never read as markup, and a sent message keeps its own bytes.
